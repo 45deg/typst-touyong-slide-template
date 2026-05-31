@@ -10,16 +10,29 @@ Touying provides presentation behavior on top of Typst: slides, themes, page siz
 
 #show: simple-theme.with(aspect-ratio: "16-9")
 
-#slide[
-  Slide content
-]
+= Title
+
+== First Slide
+
+Hello, Touying!
 ```
 
 This scaffold uses `slides/main.typ` as the entrypoint and `#include "content.typ"` for editable deck content.
 
+## Local File Roles
+
+| File | Role | Normal edit? |
+| --- | --- | --- |
+| `slides/content.typ` | Deck body | Yes |
+| `slides/components.typ` | Approved slide APIs | Rare |
+| `slides/theme.typ` | Touying theme setup | Rare |
+| `slides/config.typ` | Metadata, colors, fonts | Rare |
+| `slides/main.typ` | Imports, global text settings | No |
+
 ## Slide Types
 
 - Normal slide: `#slide[...]`.
+- Heading slide: Touying themes can turn headings such as `== Title` into slides.
 - Title slide: use the scaffold `#title-slide(...)`.
 - Section slide: use `#section-slide(...)`.
 - Message slide: use `#message-slide(...)`.
@@ -31,6 +44,39 @@ This scaffold uses `slides/main.typ` as the entrypoint and `#include "content.ty
 - Metric slide: use `#metric-slide(...)`.
 - Image slide: use `#image-slide(...)`.
 - Final takeaway slide: use `#takeaway-slide(...)`.
+
+## Component Picker
+
+| Need | Component | Required args |
+| --- | --- | --- |
+| Cover | `title-slide` | none; reads config defaults |
+| Chapter break | `section-slide` | `title` |
+| One big claim | `message-slide` | `title`, `message` |
+| Bullets | `bullets-slide` | `title`, `bullets` |
+| Two free columns | `two-column-slide` | `title`, `left`, `right` |
+| Before/after | `comparison-slide` | `left-title`, `left`, `right-title`, `right` |
+| Framed point | `block-slide` | `block-title`, `body` |
+| Steps | `process-slide` | `steps` |
+| Time plan | `timeline-slide` | `events` |
+| KPI | `metric-slide` | `metric`, `label` |
+| Image | `image-slide` | `path` |
+| Closing | `takeaway-slide` | `message` |
+
+## Argument Patterns
+
+```typst
+#bullets-slide(
+  title: [確認事項],
+  lead: [先に条件を揃えます。],
+  bullets: (
+    [対象部署は営業企画],
+    [期間は2週間],
+    [成果は工数で見る],
+  ),
+)
+```
+
+Rules: `title` is content, `bullets` is an array, `kind` is a string, `path` is a string.
 
 ## Component Examples
 
@@ -62,6 +108,51 @@ Use predefined components instead of hand-rolling layout in `slides/content.typ`
 )
 ```
 
+## Raw Touying Escape Hatch
+
+Use raw Touying only when no local component fits:
+
+```typst
+#slide[
+  #slide-title([短い題名])
+  - 1点目
+  - 2点目
+]
+```
+
+If the pattern repeats twice, move it to `slides/components.typ` instead of copying raw layout.
+
+## Heading Controls
+
+Touying recognizes special labels on headings:
+
+| Label | Effect |
+| --- | --- |
+| `<touying:hidden>` | Suppress the generated slide/page. |
+| `<touying:skip>` | Heading does not create a section slide. |
+| `<touying:unnumbered>` | Exclude from slide counter. |
+| `<touying:unoutlined>` | Exclude from `outline()`. |
+| `<touying:unbookmarked>` | Exclude from PDF bookmarks. |
+| `<touying:handout>` | Show only in handout mode. |
+
+Example:
+
+```typst
+== Outline <touying:hidden>
+#components.adaptive-columns(outline(title: none, indent: 1em))
+```
+
+## Config Overrides
+
+| Scope | Syntax | Use |
+| --- | --- | --- |
+| Theme-wide | `#show: simple-theme.with(...)` | Normal setup. |
+| Following/current slides | `#show: touying-set-config.with(...)` | Temporary color/page changes. |
+| One slide | `#slide(config: config-page(fill: ...))[...]` | Local background or page config. |
+| Next slide | `#show: touying-set-config.with(defer: true, ...)` | Appendix/preamble changes. |
+
+Do not use raw `#set page(...)` in Touying slides; Touying manages page state through config.
+
 ## Pauses
 
 Insert `#pause` between content blocks for incremental reveal. Use sparingly because each pause creates another PDF step.
@@ -69,3 +160,11 @@ Insert `#pause` between content blocks for incremental reveal. Use sparingly bec
 ## Speaker Notes
 
 Touying supports `#speaker-note[...]` in themes that expose notes. Keep notes out of the initial scaffold unless the delivery workflow requires them.
+
+For pdfpc presenter-console metadata, Touying also supports:
+
+```typst
+#pdfpc.speaker-note("Only the speaker sees this.")
+```
+
+Export the sidecar with `typst query --root . slides/main.typ --field value --one "<pdfpc-file>" > dist/slides.pdfpc` when that workflow is needed.

@@ -22,6 +22,15 @@
 - "FAQ一次回答を自動化"
 - "承認待ちをSlackに集約"
 
+## Accessibility Basics
+
+- Use semantic elements: headings, lists, tables, figures, references.
+- Do not fake headings with only `#text(size: ..., weight: ...)`.
+- Use `table.header[...]` for real tables.
+- Add image `alt:` text when the image carries meaning.
+- Do not rely on color alone; add labels, patterns, or wording.
+- Keep reading order sensible when using `place`.
+
 ## Before / After
 
 Before:
