@@ -3,8 +3,10 @@
 #import "config.typ": *
 
 #let slide-title(title) = {
-  text(size: 30pt, weight: "bold", fill: brand-ink)[#title]
-  v(0.75em)
+  text(size: 25pt, weight: "bold", fill: brand-ink)[#title]
+  v(0.25em)
+  rect(width: 3.2em, height: 2.4pt, fill: brand-accent, stroke: none)
+  v(0.55em)
 }
 
 #let beamer-block(title: none, body: none, kind: "normal") = {
@@ -52,45 +54,73 @@
   author: deck-author,
   date: deck-date,
 ) = slide[
-  #align(center + horizon)[
-    #text(size: 42pt, weight: "bold", fill: brand-primary)[#title]
-    #v(0.8em)
-    #text(size: 24pt, fill: brand-muted)[#subtitle]
-    #v(2em)
-    #text(size: 18pt)[#author]
-    #v(0.3em)
-    #text(size: 16pt, fill: brand-muted)[#date]
+  #grid(columns: (1.1fr, 0.9fr), gutter: 2em)[
+    #v(1.2em)
+    #text(size: 15pt, weight: "bold", fill: brand-accent)[Sample proposal]
+    #v(0.65em)
+    #text(size: 39pt, weight: "bold", fill: brand-primary)[#title]
+    #v(0.45em)
+    #text(size: 19pt, fill: brand-muted)[#subtitle]
+    #v(1.5em)
+    #text(size: 15pt, fill: brand-ink)[#author]
+    #h(0.7em)
+    #text(size: 13pt, fill: brand-muted)[#date]
+  ][
+    #v(1.4em)
+    #block(fill: brand-surface, inset: 0.8em, radius: 8pt, width: 100%)[
+      #text(size: 14pt, weight: "bold", fill: brand-primary)[今回決めたいこと]
+      #v(0.45em)
+      - 対象窓口
+      - 初期FAQ範囲
+      - 90日KPI
+    ]
+    #v(0.55em)
+    #block(fill: rgb("#fff7ef"), stroke: 0.8pt + brand-accent, inset: 0.8em, radius: 8pt, width: 100%)[
+      #text(size: 14pt, weight: "bold", fill: brand-accent)[今回やらないこと]
+      #v(0.45em)
+      - 全チャネル統合
+      - CRM全面刷新
+      - 有人対応の廃止
+    ]
   ]
 ]
 
 #let section-slide(title: none, kicker: none) = slide[
-  #align(center + horizon)[
-    #if kicker != none [
-      #text(size: 16pt, fill: brand-accent, weight: "bold")[#kicker]
-      #v(0.7em)
+  #align(horizon)[
+    #block(fill: brand-primary, inset: 1.2em, radius: 8pt, width: 100%)[
+      #if kicker != none [
+        #text(size: 15pt, fill: white, weight: "bold")[#kicker]
+        #v(0.6em)
+      ]
+      #text(size: 36pt, fill: white, weight: "bold")[#title]
     ]
-    #text(size: 40pt, fill: brand-primary, weight: "bold")[#title]
   ]
 ]
 
 #let message-slide(title: none, message: none, note: none) = slide[
   #slide-title(title)
-  #v(1.2em)
-  #text(size: 34pt, weight: "bold", fill: brand-primary)[#message]
+  #block(fill: brand-surface, inset: 1em, radius: 8pt, width: 100%)[
+    #text(size: 29pt, weight: "bold", fill: brand-primary)[#message]
+  ]
   #if note != none [
-    #v(1.5em)
-    #text(size: 19pt, fill: brand-muted)[#note]
+    #v(0.7em)
+    #text(size: 16pt, fill: brand-muted)[#note]
   ]
 ]
 
 #let bullets-slide(title: none, bullets: (), lead: none) = slide[
   #slide-title(title)
   #if lead != none [
-    #text(size: 20pt, fill: brand-muted)[#lead]
-    #v(0.8em)
+    #text(size: 17pt, fill: brand-muted)[#lead]
+    #v(0.6em)
   ]
   #for item in bullets [
-    - #item
+    #grid(columns: (1.3em, 1fr), gutter: 0.6em)[
+      #text(size: 18pt, fill: brand-accent, weight: "bold")[●]
+    ][
+      #text(size: 18pt)[#item]
+    ]
+    #v(0.35em)
   ]
 ]
 
@@ -142,14 +172,14 @@
 #let agenda-slide(title: [本日の流れ], items: (), lead: none) = slide[
   #slide-title(title)
   #if lead != none [
-    #text(size: 19pt, fill: brand-muted)[#lead]
-    #v(0.8em)
+    #text(size: 16pt, fill: brand-muted)[#lead]
+    #v(0.55em)
   ]
   #for item in items [
-    #block(fill: brand-surface, inset: 0.75em, radius: 6pt, width: 100%)[
-      #text(size: 21pt, weight: "bold", fill: brand-ink)[#item]
+    #block(fill: brand-surface, inset: 0.55em, radius: 6pt, width: 100%)[
+      #text(size: 18pt, weight: "bold", fill: brand-ink)[#item]
     ]
-    #v(0.45em)
+    #v(0.3em)
   ]
 ]
 
@@ -161,65 +191,66 @@
   right: none,
   left-kind: "normal",
   right-kind: "example",
-) = slide(composer: (1fr, 1fr))[
+) = slide[
   #slide-title(title)
-  #beamer-block(title: left-title, body: left, kind: left-kind)
-][
-  #v(3.2em)
-  #beamer-block(title: right-title, body: right, kind: right-kind)
+  #grid(columns: (1fr, 1fr), gutter: 1.2em)[
+    #beamer-block(title: left-title, body: left, kind: left-kind)
+  ][
+    #beamer-block(title: right-title, body: right, kind: right-kind)
+  ]
 ]
 
 #let process-slide(title: none, lead: none, steps: ()) = slide[
   #slide-title(title)
   #if lead != none [
-    #text(size: 19pt, fill: brand-muted)[#lead]
-    #v(0.9em)
+    #text(size: 16pt, fill: brand-muted)[#lead]
+    #v(0.55em)
   ]
   #for step in steps [
-    #grid(columns: (2.2em, 1fr), gutter: 0.7em)[
+    #grid(columns: (1.8em, 1fr), gutter: 0.55em)[
       #align(center)[
-        #block(fill: brand-primary, inset: 0.45em, radius: 99pt)[
-          #text(fill: white, weight: "bold")[→]
+        #block(fill: brand-primary, inset: 0.32em, radius: 99pt)[
+          #text(size: 15pt, fill: white, weight: "bold")[→]
         ]
       ]
     ][
-      #block(fill: brand-surface, inset: 0.75em, radius: 6pt, width: 100%)[
+      #block(fill: brand-surface, inset: 0.55em, radius: 6pt, width: 100%)[
         #step
       ]
     ]
-    #v(0.45em)
+    #v(0.3em)
   ]
 ]
 
 #let timeline-slide(title: none, lead: none, events: ()) = slide[
   #slide-title(title)
   #if lead != none [
-    #text(size: 19pt, fill: brand-muted)[#lead]
-    #v(0.9em)
+    #text(size: 16pt, fill: brand-muted)[#lead]
+    #v(0.55em)
   ]
   #for event in events [
-    #grid(columns: (1.2em, 1fr), gutter: 0.8em)[
-      #text(size: 22pt, fill: brand-accent)[●]
+    #grid(columns: (1em, 1fr), gutter: 0.6em)[
+      #text(size: 18pt, fill: brand-accent)[●]
     ][
-      #block(fill: brand-surface, inset: 0.75em, radius: 6pt, width: 100%)[
+      #block(fill: brand-surface, inset: 0.55em, radius: 6pt, width: 100%)[
         #event
       ]
     ]
-    #v(0.45em)
+    #v(0.3em)
   ]
 ]
 
 #let metric-slide(title: none, metric: none, label: none, note: none) = slide[
   #slide-title(title)
   #align(center + horizon)[
-    #text(size: 58pt, weight: "bold", fill: brand-primary)[#metric]
+    #text(size: 52pt, weight: "bold", fill: brand-primary)[#metric]
     #v(0.45em)
     #if label != none [
-      #text(size: 24pt, weight: "bold", fill: brand-ink)[#label]
+      #text(size: 21pt, weight: "bold", fill: brand-ink)[#label]
     ]
     #if note != none [
-      #v(0.8em)
-      #text(size: 18pt, fill: brand-muted)[#note]
+      #v(0.6em)
+      #text(size: 15pt, fill: brand-muted)[#note]
     ]
   ]
 ]
@@ -246,10 +277,12 @@
   #align(center + horizon)[
     #text(size: 18pt, weight: "bold", fill: brand-accent)[#title]
     #v(0.8em)
-    #text(size: 38pt, weight: "bold", fill: brand-primary)[#message]
+    #text(size: 34pt, weight: "bold", fill: brand-primary)[#message]
     #if next != none [
       #v(1.2em)
-      #beamer-block(title: [次にやること], body: next, kind: "example")
+      #align(left)[
+        #beamer-block(title: [次にやること], body: next, kind: "example")
+      ]
     ]
   ]
 ]

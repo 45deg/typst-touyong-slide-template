@@ -7,7 +7,7 @@
 
 #set text(
   font: deck-fonts,
-  size: 21pt,
+  size: 19pt,
   fill: brand-ink,
   lang: "ja",
 )

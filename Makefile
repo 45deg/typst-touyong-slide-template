@@ -9,15 +9,15 @@ NOTO_CJK_BASE := https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/
 
 build:
 	mkdir -p dist
-	$(TYPST) compile --font-path $(FONT_PATH) $(ENTRY) $(OUT)
+	$(TYPST) compile --root . --font-path $(FONT_PATH) $(ENTRY) $(OUT)
 
 watch:
 	mkdir -p dist
-	$(TYPST) watch --font-path $(FONT_PATH) $(ENTRY) $(OUT)
+	$(TYPST) watch --root . --font-path $(FONT_PATH) $(ENTRY) $(OUT)
 
 check: validate-content
 	mkdir -p dist
-	$(TYPST) compile --font-path $(FONT_PATH) $(ENTRY) $(OUT)
+	$(TYPST) compile --root . --font-path $(FONT_PATH) $(ENTRY) $(OUT)
 
 validate-content:
 	test -s $(CONTENT)
