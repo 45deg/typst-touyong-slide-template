@@ -1,0 +1,4 @@
+*.local
+dist/*.pdf
+dist/*.png
+.DS_Store

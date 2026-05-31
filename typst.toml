@@ -1,0 +1,7 @@
+[package]
+name = "ai-slide-scaffold"
+version = "0.1.0"
+entrypoint = "slides/main.typ"
+authors = ["LLM slide scaffold"]
+license = "MIT"
+description = "Typst + Touying scaffold for controlled LLM slide generation."

@@ -1,0 +1,6 @@
+[submodule "vendor/touying"]
+	path = vendor/touying
+	url = https://github.com/touying-typ/touying
+[submodule "vendor/typst"]
+	path = vendor/typst
+	url = https://github.com/typst/typst
