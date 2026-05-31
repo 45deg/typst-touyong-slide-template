@@ -5,4 +5,14 @@
 
 #show: deck-theme
 
+#set text(
+  font: deck-fonts,
+  size: 21pt,
+  fill: brand-ink,
+  lang: "ja",
+)
+
+#set par(justify: false, leading: 0.72em)
+#set heading(numbering: none)
+
 #include "content.typ"

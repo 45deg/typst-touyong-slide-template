@@ -1,113 +1,119 @@
-# AI Slide Scaffold
+# Touying スライドテンプレート
 
-Typst + Touying を使い、LLMが安定して高品質なスライドを生成するための scaffold project です。Beamer 相当のPDF出力を保ちながら、LLMが通常編集する範囲を `slides/content.typ` に限定します。
+Typst + Touying で PDF スライドを作るための小さなテンプレートです。本文は `slides/content.typ` に集約し、テーマ、ブランド設定、再利用コンポーネントを分けています。
 
-## Structure
+## 必要なもの
 
-```text
-slides/              Typst deck source
-quick-references/    LLMが最初に読む短い実務メモ
-skills/              deck作成・編集・レビュー・debug用の作業手順
-prompts/             LLM運用プロンプト
-briefs/              入力ブリーフ
-assets/              画像・図表・ロゴ
-vendor/              Typst / Touying 公式docsのsubmodule
-dist/                生成PDF
-```
+- Typst 0.14+
+- `make`
+- 初回のフォント準備に `curl`
+- サブモジュール対応の `git`
 
-## Submodules
-
-このリポジトリは `vendor/typst` と `vendor/touying` を参照します。公式リポジトリ全体を毎回読む前提にはせず、docs を sparse-checkout します。
+## 初期セットアップ
 
 ```bash
 git submodule update --init --recursive
-
-cd vendor/typst
-git sparse-checkout init --cone
-git sparse-checkout set docs
-
-cd ../touying
-git sparse-checkout init --cone
-git sparse-checkout set docs
-```
-
-必要な場合のみ README、examples、package metadata、theme examples を追加してください。不要なソースコード全体は取得しません。
-
-## Build
-
-```bash
+make fonts
 make build
 ```
 
-生成物は `dist/slides.pdf` です。
+PDF は `dist/slides.pdf` に生成されます。
 
-## Watch
+ライブプレビューを使う場合:
 
 ```bash
 make watch
 ```
 
-## Check
+簡単な検証ビルドを実行する場合:
 
 ```bash
 make check
 ```
 
-`check` は `slides/content.typ` が空でないこと、`#set page` や `#show:` を含まないことを軽く検証してからPDFをcompileします。
+## ディレクトリ構成
 
-## LLM Editing Rule
+```text
+slides/
+  main.typ        エントリーポイント
+  config.typ      タイトル、著者、日付、色
+  theme.typ       Touying のテーマとフォント
+  components.typ  再利用するスライド部品
+  content.typ     本体のスライド内容
 
-通常、LLMに編集させるファイルは `slides/content.typ` だけです。
+assets/
+  fonts/          ローカルの静的 Noto Sans CJK JP フォント
+  images/         画像アセット
+  charts/         グラフアセット
 
-指示がある場合のみ、以下を編集します。
+briefs/           新しいデッキの元になるブリーフ
+dist/             生成物
+vendor/           Typst と Touying のドキュメント用サブモジュール
+```
 
-- `slides/config.typ`: タイトル、著者、日付、ブランドカラー
-- `slides/theme.typ`: Touying theme、ページ比率、基本文字設定
-- `slides/components.typ`: LLMが使う定型スライド部品
+LLM 向けの参照資料と運用手順は `AGENTS.md`、`quick-references/`、`skills/`、`prompts/` にあります。
 
-## Reference Order
+## フォント
 
-LLMは次の順序で参照します。
+このテンプレートは、静的な日本語 OTF 版の Noto Sans CJK JP を使います。以下を実行してください。
 
-1. `quick-references/`
-2. `skills/`
-3. `slides/` の既存実装
-4. `vendor/touying/docs`
-5. `vendor/typst/docs`
+```bash
+make fonts
+```
 
-公式docsを最初から大きく読むのではなく、まず短いローカル参照で解決します。
+これで次のファイルがダウンロードされます。
 
-## Quick References
+- `assets/fonts/NotoSansCJKjp-Regular.otf`
+- `assets/fonts/NotoSansCJKjp-Bold.otf`
 
-`quick-references/` は公式docsのコピーではなく、スライド作成に必要な実務メモです。Typst構文、layout、関数、math、Touyingの基本、pause、文体ルール、troubleshootingを短くまとめています。
+フォントのバイナリはサイズが大きいため git 管理対象外です。`make build`、`make watch`、`make check` は Typst に `--font-path assets/fonts` を渡すので、生成される PDF はプラットフォーム依存の CJK フォントに逃げず、`NotoSansCJKjp-*` が埋め込まれます。
 
-## Skills
+## サブモジュール
 
-- `skills/deck-writer.md`: 新規deck作成
-- `skills/slide-editor.md`: 既存deck修正
-- `skills/visual-reviewer.md`: PDFまたはTypstソースレビュー
-- `skills/typst-debugger.md`: compile error修正
+ドキュメント用のサブモジュールは次の場所にあります。
 
-## New Deck Workflow
+- `vendor/typst`
+- `vendor/touying`
 
-1. `briefs/input.md` または `prompts/user-template.md` に要件を書く。
-2. LLMに `quick-references/` と `skills/deck-writer.md` を読ませる。
-3. `slides/content.typ` だけを更新する。
-4. `make build` を実行する。
-5. PDFを確認し、必要なら `skills/visual-reviewer.md` の観点で修正する。
+これらは編集対象ではなく、参照用です。初期化するには次を実行します。
 
-## Debug Workflow
+```bash
+git submodule update --init --recursive
+```
 
-1. `make check` を実行する。
-2. 最初のcompile errorだけを見る。
-3. `quick-references/troubleshooting.md` を確認する。
-4. 未解決なら `vendor/typst/docs` または `vendor/touying/docs` を確認する。
-5. 最小差分で直し、再度 `make check` を実行する。
+必要なら、取得範囲を絞れます。
 
-## Contributor Notes
+```bash
+git -C vendor/typst sparse-checkout init --cone
+git -C vendor/typst sparse-checkout set docs
+git -C vendor/touying sparse-checkout init --cone
+git -C vendor/touying sparse-checkout set docs
+```
 
-- `vendor/` 配下のdocsを直接改変しないでください。
-- 通常deckでは predefined components だけを使ってください。
-- 1スライド1メッセージ、箇条書き最大3点を守ってください。
-- 画像や図表は `assets/` に置いてください。
-- `dist/` は生成物置き場です。
+## よく使うコマンド
+
+```bash
+make fonts       # 静的 Noto Sans CJK JP フォントを取得
+make build       # dist/slides.pdf を生成
+make watch       # 変更を監視して再生成
+make check       # 軽い検証 + コンパイル
+make refs        # quick references を一覧表示
+make fonts-list  # Typst から見えるフォントを表示
+make clean       # 生成済み PDF を削除
+```
+
+## デッキの編集
+
+通常の編集対象は次のファイルです。
+
+```text
+slides/content.typ
+```
+
+全体のメタデータやデザインは次のファイルにあります。
+
+- `slides/config.typ`
+- `slides/theme.typ`
+- `slides/components.typ`
+
+新しいレイアウトコードを足す前に、既存のコンポーネントを使ってください。

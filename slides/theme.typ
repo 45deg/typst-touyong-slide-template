@@ -8,12 +8,4 @@
   primary: brand-primary,
 )
 
-#set text(
-  font: ("Hiragino Sans", "Arial Unicode MS"),
-  size: 21pt,
-  fill: brand-ink,
-  lang: "ja",
-)
-
-#set par(justify: false, leading: 0.72em)
-#set heading(numbering: none)
+#let deck-fonts = ("Noto Sans CJK JP", "Hiragino Sans", "Arial Unicode MS")
