@@ -273,6 +273,174 @@
   ]
 ]
 
+#let dense-section-label(number: none, title: none, fill: brand-primary) = {
+  block(fill: fill, inset: (x: 0.5em, y: 0.25em), radius: 3pt)[
+    #if number != none [
+      #text(size: 10pt, weight: "bold", fill: white)[#number]
+      #h(0.35em)
+    ]
+    #if title != none [
+      #text(size: 11pt, weight: "bold", fill: white)[#title]
+    ]
+  ]
+}
+
+#let dense-note(body: none) = {
+  if body != none {
+    block(
+      fill: rgb("#f8fafc"),
+      stroke: 0.5pt + rgb("#ccd6e2"),
+      inset: (x: 0.6em, y: 0.35em),
+      radius: 4pt,
+      width: 100%,
+    )[
+      #text(size: 9pt, fill: brand-muted)[#body]
+    ]
+  }
+}
+
+#let dense-section-card(
+  title: none,
+  body: none,
+  number: none,
+  kind: "normal",
+) = {
+  let accent = if kind == "alert" {
+    rgb("#d43d2f")
+  } else if kind == "example" {
+    brand-accent
+  } else {
+    brand-primary
+  }
+  let fill = if kind == "alert" {
+    rgb("#fff4f2")
+  } else if kind == "example" {
+    rgb("#fff7ef")
+  } else {
+    rgb("#f7f9fc")
+  }
+
+  block(
+    fill: fill,
+    stroke: 0.6pt + rgb("#ccd6e2"),
+    inset: (x: 0.65em, y: 0.55em),
+    radius: 5pt,
+    width: 100%,
+  )[
+    #if title != none [
+      #dense-section-label(number: number, title: title, fill: accent)
+      #v(0.35em)
+    ]
+    #set text(size: 10.5pt)
+    #if body != none [
+      #body
+    ]
+  ]
+}
+
+#let dense-kpi-card(
+  label: none,
+  value: none,
+  delta: none,
+  note: none,
+  kind: "normal",
+) = {
+  let accent = if kind == "alert" {
+    rgb("#d43d2f")
+  } else if kind == "example" {
+    brand-accent
+  } else {
+    brand-primary
+  }
+
+  block(
+    fill: white,
+    stroke: 0.7pt + accent,
+    inset: (x: 0.65em, y: 0.5em),
+    radius: 5pt,
+    width: 100%,
+  )[
+    #if label != none [
+      #text(size: 9.5pt, weight: "bold", fill: brand-muted)[#label]
+      #v(0.2em)
+    ]
+    #if value != none [
+      #text(size: 19pt, weight: "bold", fill: accent)[#value]
+    ]
+    #if delta != none [
+      #v(0.15em)
+      #text(size: 10pt, weight: "bold", fill: brand-ink)[#delta]
+    ]
+    #if note != none [
+      #v(0.15em)
+      #text(size: 8.5pt, fill: brand-muted)[#note]
+    ]
+  ]
+}
+
+#let dense-compact-table(columns: (1fr, 1fr), cells: (), body: none) = {
+  block(
+    fill: white,
+    stroke: 0.6pt + rgb("#ccd6e2"),
+    inset: 0pt,
+    radius: 4pt,
+    width: 100%,
+  )[
+    #set text(size: 9.5pt)
+    #if cells.len() > 0 [
+      #table(
+        columns: columns,
+        inset: (x: 0.45em, y: 0.35em),
+        stroke: 0.45pt + rgb("#d9e1ea"),
+        ..cells,
+      )
+    ] else if body != none [
+      #body
+    ]
+  ]
+}
+
+#let dense-layout-slide(
+  title: none,
+  lead: none,
+  columns: (1fr, 1fr),
+  blocks: (),
+  note: none,
+) = slide[
+  #slide-title(title)
+  #if lead != none [
+    #text(size: 11.5pt, fill: brand-muted)[#lead]
+    #v(0.35em)
+  ]
+  #if blocks.len() > 0 [
+    #grid(columns: columns, gutter: 0.55em, row-gutter: 0.55em, ..blocks)
+  ]
+  #if note != none [
+    #v(0.45em)
+    #dense-note(body: note)
+  ]
+]
+
+#let dense-table-slide(
+  title: none,
+  lead: none,
+  columns: (1fr, 1fr),
+  cells: (),
+  body: none,
+  note: none,
+) = slide[
+  #slide-title(title)
+  #if lead != none [
+    #text(size: 11.5pt, fill: brand-muted)[#lead]
+    #v(0.35em)
+  ]
+  #dense-compact-table(columns: columns, cells: cells, body: body)
+  #if note != none [
+    #v(0.45em)
+    #dense-note(body: note)
+  ]
+]
+
 #let takeaway-slide(title: [結論], message: none, next: none) = slide[
   #align(center + horizon)[
     #text(size: 18pt, weight: "bold", fill: brand-accent)[#title]
