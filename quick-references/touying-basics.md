@@ -85,6 +85,23 @@ This scaffold uses `slides/main.typ` as the entrypoint and `#include "content.ty
 
 Rules: `title` is content, `bullets` is an array, `kind` is a string, `path` is a string.
 
+## Icon Assets
+
+Use local SVG icons from `assets/icons/`.
+
+```bash
+make icons
+make icons ICONS="check-circle file-text users"
+```
+
+Then place an icon in Typst with:
+
+```typst
+#icon("check-circle", size: 1.2em)
+```
+
+Keep icon choices specific to the deck. Do not vendor a full icon library unless explicitly requested.
+
 ## Component Examples
 
 Use predefined components instead of hand-rolling layout in `slides/content.typ`.

@@ -9,6 +9,12 @@
   v(0.55em)
 }
 
+#let icon(name, size: 1.1em) = image(
+  "assets/icons/" + name + ".svg",
+  width: size,
+  height: size,
+)
+
 #let beamer-block(title: none, body: none, kind: "normal") = {
   let accent = if kind == "alert" {
     rgb("#d43d2f")

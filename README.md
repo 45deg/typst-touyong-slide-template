@@ -6,7 +6,7 @@ Typst + Touying で PDF スライドを作るための小さなテンプレー�
 
 - Typst 0.14+
 - `make`
-- 初回のフォント準備に `curl`
+- 初回のフォントやアイコン準備に `curl`
 - サブモジュール対応の `git`
 
 ## 初期セットアップ
@@ -43,6 +43,7 @@ slides/
 
 assets/
   fonts/          ローカルの静的 Noto Sans CJK JP フォント
+  icons/          必要な SVG アイコン
   images/         画像アセット
   charts/         グラフアセット
 
@@ -67,6 +68,23 @@ make fonts
 - `assets/fonts/NotoSansCJKjp-Bold.otf`
 
 フォントのバイナリはサイズが大きいため git 管理対象外です。`make build`、`make watch`、`make check` は Typst に `--font-path assets/fonts` を渡すので、生成される PDF はプラットフォーム依存の CJK フォントに逃げず、`NotoSansCJKjp-*` が埋め込まれます。
+
+## アイコン
+
+必要な SVG アイコンだけを `assets/icons/` に取得します。デフォルトは Lucide static icons です。Lucide は ISC license で配布されています。
+
+```bash
+make icons
+make icons ICONS="check-circle file-text users"
+```
+
+Typst からは次のように使えます。
+
+```typst
+#icon("check-circle", size: 1.2em)
+```
+
+アイコンを追加したら `assets/icons/LICENSE` も一緒に保持してください。
 
 ## サブモジュール
 
@@ -94,6 +112,7 @@ git -C vendor/touying sparse-checkout set docs
 
 ```bash
 make fonts       # 静的 Noto Sans CJK JP フォントを取得
+make icons       # 必要な Lucide SVG アイコンを取得
 make build       # dist/slides.pdf を生成
 make watch       # 変更を監視して再生成
 make check       # 軽い検証 + コンパイル
