@@ -1,29 +1,28 @@
 #!/usr/bin/env sh
 set -eu
 
-FONT_FAMILY="${FONT_FAMILY:-biz-udpgothic}"
 FONT_PATH="${FONT_PATH:-assets/fonts}"
 ICON_PATH="${ICON_PATH:-assets/icons}"
-LUCIDE_VERSION="${LUCIDE_VERSION:-1.17.0}"
-ICONS="${ICONS:-check-circle file-text users arrow-right}"
+DEFAULT_ICONS="check-circle file-text users arrow-right"
+DEFAULT_LUCIDE_VERSION="1.17.0"
 
 usage() {
   cat <<'EOF'
 Usage:
-  tools/assets.sh fonts
-  tools/assets.sh icons
-  tools/assets.sh all
+  tools/assets.sh fonts [biz-udpgothic|m-plus-1p|noto-cjk]
+  tools/assets.sh icons [icon ...]
+  tools/assets.sh all [font-family] [icon ...]
 
 Options:
-  FONT_FAMILY=biz-udpgothic | m-plus-1p | noto-cjk
-  ICONS="check-circle file-text users"
-  LUCIDE_VERSION=1.17.0
+  --lucide-version VERSION  Use a specific lucide-static version for icons.
 
 Examples:
   tools/assets.sh fonts
-  FONT_FAMILY=m-plus-1p tools/assets.sh fonts
-  FONT_FAMILY=noto-cjk tools/assets.sh fonts
-  ICONS="check-circle target users" tools/assets.sh icons
+  tools/assets.sh fonts m-plus-1p
+  tools/assets.sh fonts noto-cjk
+  tools/assets.sh icons check-circle target users
+  tools/assets.sh icons --lucide-version 1.17.0 check-circle
+  tools/assets.sh all biz-udpgothic check-circle users
 EOF
 }
 
@@ -40,7 +39,9 @@ download() {
 }
 
 fonts() {
-  case "$FONT_FAMILY" in
+  font_family="${1:-biz-udpgothic}"
+
+  case "$font_family" in
     biz-udpgothic)
       family="BIZ UDPGothic"
       base="https://github.com/googlefonts/morisawa-biz-ud-gothic/raw/main/fonts/ttf"
@@ -60,7 +61,7 @@ fonts() {
       download "$FONT_PATH/NotoSansCJKjp-Bold.otf" "$base/NotoSansCJKjp-Bold.otf"
       ;;
     *)
-      printf 'Unknown FONT_FAMILY: %s\n' "$FONT_FAMILY" >&2
+      printf 'Unknown font family: %s\n' "$font_family" >&2
       usage >&2
       exit 2
       ;;
@@ -69,18 +70,46 @@ fonts() {
 }
 
 icons() {
-  base="https://cdn.jsdelivr.net/npm/lucide-static@$LUCIDE_VERSION"
+  lucide_version="$DEFAULT_LUCIDE_VERSION"
+  if [ "${1:-}" = "--lucide-version" ]; then
+    if [ -z "${2:-}" ]; then
+      printf 'Missing value for --lucide-version\n' >&2
+      exit 2
+    fi
+    lucide_version="$2"
+    shift 2
+  fi
+
+  if [ "$#" -eq 0 ]; then
+    set -- $DEFAULT_ICONS
+  fi
+
+  base="https://cdn.jsdelivr.net/npm/lucide-static@$lucide_version"
   mkdir -p "$ICON_PATH"
   download "$ICON_PATH/LICENSE" "$base/LICENSE"
-  for icon in $ICONS; do
+  for icon in "$@"; do
     download "$ICON_PATH/$icon.svg" "$base/icons/$icon.svg"
   done
 }
 
 case "${1:-}" in
-  fonts) fonts ;;
-  icons) icons ;;
-  all) fonts; icons ;;
+  fonts)
+    shift
+    fonts "${1:-}"
+    ;;
+  icons)
+    shift
+    icons "$@"
+    ;;
+  all)
+    shift
+    font_family="${1:-biz-udpgothic}"
+    if [ "$#" -gt 0 ]; then
+      shift
+    fi
+    fonts "$font_family"
+    icons "$@"
+    ;;
   -h|--help|help|"") usage ;;
   *)
     printf 'Unknown command: %s\n' "$1" >&2

@@ -36,14 +36,14 @@ tools/assets.sh icons
 フォントは BIZ UDPGothic がデフォルトです。別の日本語フォントも選べます。
 
 ```bash
-FONT_FAMILY=m-plus-1p tools/assets.sh fonts
-FONT_FAMILY=noto-cjk tools/assets.sh fonts
+tools/assets.sh fonts m-plus-1p
+tools/assets.sh fonts noto-cjk
 ```
 
 アイコンは Lucide から必要分だけ取得します。
 
 ```bash
-ICONS="check-circle target users" tools/assets.sh icons
+tools/assets.sh icons check-circle target users
 ```
 
 取得したフォントとアイコンは git 管理対象外です。`make build`、`make watch`、`make check` は `assets/fonts` をフォントパスとして参照します。

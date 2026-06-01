@@ -71,14 +71,14 @@ tools/assets.sh icons
 The default font family is `biz-udpgothic`. Alternatives:
 
 ```bash
-FONT_FAMILY=m-plus-1p tools/assets.sh fonts
-FONT_FAMILY=noto-cjk tools/assets.sh fonts
+tools/assets.sh fonts m-plus-1p
+tools/assets.sh fonts noto-cjk
 ```
 
 For icons, fetch only the names used by the deck:
 
 ```bash
-ICONS="check-circle target users" tools/assets.sh icons
+tools/assets.sh icons check-circle target users
 ```
 
 ## Build And Validation

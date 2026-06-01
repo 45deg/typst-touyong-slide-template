@@ -83,7 +83,7 @@ Rules: `title` is content, `bullets` is an array, `kind` is a string, `path` is 
 Fetch only the icons used by the deck:
 
 ```bash
-ICONS="check-circle target users" tools/assets.sh icons
+tools/assets.sh icons check-circle target users
 ```
 
 Then place an icon in Typst with:
