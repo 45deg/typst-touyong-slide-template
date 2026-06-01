@@ -9,25 +9,6 @@
   v(0.55em)
 }
 
-#let dense-slide-title(title) = {
-  text(size: 18pt, weight: "bold", fill: brand-ink)[#title]
-  v(0.18em)
-  rect(width: 2.5em, height: 1.7pt, fill: brand-accent, stroke: none)
-  v(0.35em)
-}
-
-#let dense-body-size = 8.4pt
-#let dense-caption-size = 7.8pt
-#let dense-label-size = 8.2pt
-#let dense-table-size = 8.2pt
-#let dense-kpi-value-size = 15pt
-
-#let icon(name, size: 1.1em) = image(
-  "../assets/icons/" + name + ".svg",
-  width: size,
-  height: size,
-)
-
 #let beamer-block(title: none, body: none, kind: "normal") = {
   let accent = if kind == "alert" {
     rgb("#d43d2f")
@@ -39,7 +20,7 @@
   let fill = if kind == "alert" {
     rgb("#fff4f2")
   } else if kind == "example" {
-    rgb("#f0fbf6")
+    rgb("#fff7ef")
   } else {
     brand-surface
   }
@@ -67,6 +48,12 @@
   kind: kind,
 )
 
+#let icon(name, size: 1.1em) = image(
+  "../assets/icons/" + name + ".svg",
+  width: size,
+  height: size,
+)
+
 #let title-slide(
   title: deck-title,
   subtitle: deck-subtitle,
@@ -75,7 +62,7 @@
 ) = slide[
   #grid(columns: (1.1fr, 0.9fr), gutter: 2em)[
     #v(1.2em)
-    #text(size: 15pt, weight: "bold", fill: brand-accent)[Sample proposal]
+    #text(size: 15pt, weight: "bold", fill: brand-accent)[Sample deck]
     #v(0.65em)
     #text(size: 39pt, weight: "bold", fill: brand-primary)[#title]
     #v(0.45em)
@@ -86,21 +73,15 @@
     #text(size: 13pt, fill: brand-muted)[#date]
   ][
     #v(1.4em)
-    #block(fill: brand-surface, inset: 0.8em, radius: 8pt, width: 100%)[
-      #text(size: 14pt, weight: "bold", fill: brand-primary)[今回決めたいこと]
-      #v(0.45em)
-      - 対象窓口
-      - 初期FAQ範囲
-      - 90日KPI
-    ]
-    #v(0.55em)
-    #block(fill: rgb("#fff7ef"), stroke: 0.8pt + brand-accent, inset: 0.8em, radius: 8pt, width: 100%)[
-      #text(size: 14pt, weight: "bold", fill: brand-accent)[今回やらないこと]
-      #v(0.45em)
-      - 全チャネル統合
-      - CRM全面刷新
-      - 有人対応の廃止
-    ]
+    #beamer-block(
+      title: [今日決めること],
+      body: [
+        - 対象範囲
+        - 初回ゴール
+        - 次の担当
+      ],
+      kind: "example",
+    )
   ]
 ]
 
@@ -163,23 +144,6 @@
     #v(0.4em)
   ]
   #right
-]
-
-#let quote-slide(title: none, quote: none, source: none) = slide[
-  #slide-title(title)
-  #v(1em)
-  #block(
-    fill: brand-surface,
-    inset: 1em,
-    radius: 6pt,
-    width: 100%,
-  )[
-    #text(size: 28pt, weight: "bold")[#quote]
-    #if source != none [
-      #v(1em)
-      #align(right)[#text(size: 17pt, fill: brand-muted)[#source]]
-    ]
-  ]
 ]
 
 #let block-slide(title: none, block-title: none, body: none, kind: "normal") = slide[
@@ -289,192 +253,6 @@
       #v(0.6em)
       #text(size: 15pt, fill: brand-muted)[#caption]
     ]
-  ]
-]
-
-#let dense-section-label(number: none, title: none, fill: brand-primary) = {
-  block(fill: fill, inset: (x: 0.4em, y: 0.18em), radius: 3pt)[
-    #if number != none [
-      #text(size: 8.8pt, weight: "bold", fill: white)[#number]
-      #h(0.35em)
-    ]
-    #if title != none [
-      #text(size: 9.4pt, weight: "bold", fill: white)[#title]
-    ]
-  ]
-}
-
-#let dense-note(body: none) = {
-  if body != none {
-    block(
-      fill: rgb("#f8fafc"),
-      stroke: 0.5pt + rgb("#ccd6e2"),
-      inset: (x: 0.55em, y: 0.25em),
-      radius: 4pt,
-      width: 100%,
-    )[
-      #text(size: dense-caption-size, fill: brand-muted)[#body]
-    ]
-  }
-}
-
-#let dense-section-card(
-  title: none,
-  body: none,
-  number: none,
-  icon-name: none,
-  kind: "normal",
-) = {
-  let accent = if kind == "alert" {
-    rgb("#d43d2f")
-  } else if kind == "example" {
-    brand-accent
-  } else {
-    brand-primary
-  }
-  let fill = if kind == "alert" {
-    rgb("#fff4f2")
-  } else if kind == "example" {
-    rgb("#fff7ef")
-  } else {
-    rgb("#f7f9fc")
-  }
-
-  block(
-    fill: fill,
-    stroke: 0.6pt + rgb("#ccd6e2"),
-    inset: (x: 0.5em, y: 0.4em),
-    radius: 5pt,
-    width: 100%,
-  )[
-    #if title != none [
-      #if icon-name != none [
-        #grid(columns: (auto, 1fr), gutter: 0.35em)[
-          #icon(icon-name, size: 1em)
-        ][
-          #dense-section-label(number: number, title: title, fill: accent)
-        ]
-      ] else [
-        #dense-section-label(number: number, title: title, fill: accent)
-      ]
-      #v(0.25em)
-    ]
-    #set text(size: dense-body-size)
-    #if body != none [
-      #body
-    ]
-  ]
-}
-
-#let dense-kpi-card(
-  label: none,
-  value: none,
-  delta: none,
-  note: none,
-  icon-name: none,
-  kind: "normal",
-) = {
-  let accent = if kind == "alert" {
-    rgb("#d43d2f")
-  } else if kind == "example" {
-    brand-accent
-  } else {
-    brand-primary
-  }
-
-  block(
-    fill: white,
-    stroke: 0.7pt + accent,
-    inset: (x: 0.5em, y: 0.35em),
-    radius: 5pt,
-    width: 100%,
-  )[
-    #if label != none [
-      #if icon-name != none [
-        #grid(columns: (auto, 1fr), gutter: 0.35em)[
-          #icon(icon-name, size: 0.95em)
-        ][
-          #text(size: dense-label-size, weight: "bold", fill: brand-muted)[#label]
-        ]
-      ] else [
-        #text(size: dense-label-size, weight: "bold", fill: brand-muted)[#label]
-      ]
-      #v(0.15em)
-    ]
-    #if value != none [
-      #text(size: dense-kpi-value-size, weight: "bold", fill: accent)[#value]
-    ]
-    #if delta != none [
-      #v(0.1em)
-      #text(size: dense-label-size, weight: "bold", fill: brand-ink)[#delta]
-    ]
-    #if note != none [
-      #v(0.1em)
-      #text(size: dense-caption-size, fill: brand-muted)[#note]
-    ]
-  ]
-}
-
-#let dense-compact-table(columns: (1fr, 1fr), cells: (), body: none) = {
-  block(
-    fill: white,
-    stroke: 0.6pt + rgb("#ccd6e2"),
-    inset: 0pt,
-    radius: 4pt,
-    width: 100%,
-  )[
-    #set text(size: dense-table-size)
-    #if cells.len() > 0 [
-      #table(
-        columns: columns,
-        inset: (x: 0.45em, y: 0.35em),
-        stroke: 0.45pt + rgb("#d9e1ea"),
-        ..cells,
-      )
-    ] else if body != none [
-      #body
-    ]
-  ]
-}
-
-#let dense-layout-slide(
-  title: none,
-  lead: none,
-  columns: (1fr, 1fr),
-  blocks: (),
-  note: none,
-) = slide(config: config-page(margin: (x: 2.1em, y: 1.15em)))[
-  #dense-slide-title(title)
-  #if lead != none [
-    #text(size: dense-body-size, fill: brand-muted)[#lead]
-    #v(0.25em)
-  ]
-  #if blocks.len() > 0 [
-    #grid(columns: columns, gutter: 0.45em, row-gutter: 0.45em, ..blocks)
-  ]
-  #if note != none [
-    #v(0.3em)
-    #dense-note(body: note)
-  ]
-]
-
-#let dense-table-slide(
-  title: none,
-  lead: none,
-  columns: (1fr, 1fr),
-  cells: (),
-  body: none,
-  note: none,
-) = slide(config: config-page(margin: (x: 2.1em, y: 1.15em)))[
-  #dense-slide-title(title)
-  #if lead != none [
-    #text(size: dense-body-size, fill: brand-muted)[#lead]
-    #v(0.25em)
-  ]
-  #dense-compact-table(columns: columns, cells: cells, body: body)
-  #if note != none [
-    #v(0.3em)
-    #dense-note(body: note)
   ]
 ]
 

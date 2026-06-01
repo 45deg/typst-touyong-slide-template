@@ -8,4 +8,4 @@
   primary: brand-primary,
 )
 
-#let deck-fonts = ("Noto Sans CJK JP", "Hiragino Sans", "Arial Unicode MS")
+#let deck-fonts = ("BIZ UDPGothic", "Hiragino Sans", "Arial Unicode MS")

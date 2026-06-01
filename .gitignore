@@ -2,4 +2,7 @@
 dist/*.pdf
 dist/*.png
 assets/fonts/*.otf
+assets/fonts/*.ttf
+assets/icons/*.svg
+assets/icons/LICENSE
 .DS_Store

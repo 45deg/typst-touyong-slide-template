@@ -21,7 +21,7 @@ Start here before opening official docs.
 | `unexpected argument` | Component signature | Match `slides/components.typ`. |
 | `expected content` | Used string | Replace `"text"` with `[text]`. |
 | Image missing | Relative path | From `slides/content.typ`, use `../assets/...`. |
-| Chinese-style glyphs | Font fallback | Run `make fonts`; build with font path. |
+| Chinese-style glyphs | Font fallback | Run `tools/assets.sh fonts` or add a Japanese font to `deck-fonts`. |
 | Many duplicate pages | Pauses | Count `#pause`; each creates subslide. |
 | Overflow creates extra pages | Touying breakable content | Use `config-common(breakable: false)` while debugging. |
 | Raw page settings ignored | Touying resets `#set page` | Use `config-page(...)`. |

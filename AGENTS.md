@@ -47,6 +47,7 @@ Never edit files under `vendor/` for normal work.
 - Avoid decorative or generic AI phrasing.
 - Store images in `assets/images/`.
 - Store charts in `assets/charts/`.
+- Optional local fonts and icons are fetched with `tools/assets.sh`, not Makefile targets.
 
 ## Scaffold Files
 
@@ -58,34 +59,27 @@ Never edit files under `vendor/` for normal work.
 - `briefs/input.md`: source brief for new decks.
 - `dist/`: generated outputs.
 
-## Fonts
+## Optional Assets
 
-Use static Noto Sans CJK JP fonts from `assets/fonts`.
-
-Run:
+Fetch local fonts or icons only when the deck needs them:
 
 ```bash
-make fonts
+tools/assets.sh fonts
+tools/assets.sh icons
 ```
 
-Then build with:
+The default font family is `biz-udpgothic`. Alternatives:
 
 ```bash
-make build
+FONT_FAMILY=m-plus-1p tools/assets.sh fonts
+FONT_FAMILY=noto-cjk tools/assets.sh fonts
 ```
 
-`build`, `watch`, and `check` already pass `--font-path assets/fonts`. This avoids Typst's variable-font warning for macOS `Noto Sans JP` and prevents Chinese-style fallback glyphs in Japanese text.
-
-Verify embedded fonts with:
+For icons, fetch only the names used by the deck:
 
 ```bash
-pdffonts dist/slides.pdf
+ICONS="check-circle target users" tools/assets.sh icons
 ```
-
-Expected font names include:
-
-- `NotoSansCJKjp-Regular`
-- `NotoSansCJKjp-Bold`
 
 ## Build And Validation
 

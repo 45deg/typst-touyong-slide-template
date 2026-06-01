@@ -43,8 +43,6 @@ This scaffold uses `slides/main.typ` as the entrypoint and `#include "content.ty
 - Timeline slide: use `#timeline-slide(...)`.
 - Metric slide: use `#metric-slide(...)`.
 - Image slide: use `#image-slide(...)`.
-- Dense handout layout: use `#dense-layout-slide(...)`.
-- Dense handout table: use `#dense-table-slide(...)`.
 - Final takeaway slide: use `#takeaway-slide(...)`.
 
 ## Component Picker
@@ -62,11 +60,6 @@ This scaffold uses `slides/main.typ` as the entrypoint and `#include "content.ty
 | Time plan | `timeline-slide` | `events` |
 | KPI | `metric-slide` | `metric`, `label` |
 | Image | `image-slide` | `path` |
-| Dense grid | `dense-layout-slide` | `title`, `blocks` |
-| Dense card | `dense-section-card` | `title`, `body` |
-| Dense KPI | `dense-kpi-card` | `label`, `value` |
-| Dense table | `dense-table-slide` | `title`, `cells` |
-| Dense note | `dense-note` | `body` |
 | Closing | `takeaway-slide` | `message` |
 
 ## Argument Patterns
@@ -85,13 +78,12 @@ This scaffold uses `slides/main.typ` as the entrypoint and `#include "content.ty
 
 Rules: `title` is content, `bullets` is an array, `kind` is a string, `path` is a string.
 
-## Icon Assets
+## Optional Icons
 
-Use local SVG icons from `assets/icons/`.
+Fetch only the icons used by the deck:
 
 ```bash
-make icons
-make icons ICONS="check-circle file-text users"
+ICONS="check-circle target users" tools/assets.sh icons
 ```
 
 Then place an icon in Typst with:
@@ -99,15 +91,6 @@ Then place an icon in Typst with:
 ```typst
 #icon("check-circle", size: 1.2em)
 ```
-
-Dense cards can also receive `icon-name`:
-
-```typst
-#dense-section-card(title: [現状分析], icon-name: "search", body: [課題を分類します。])
-#dense-kpi-card(label: [売上高], value: [6,842百万円], icon-name: "trending-up")
-```
-
-Keep icon choices specific to the deck. Do not vendor a full icon library unless explicitly requested.
 
 ## Component Examples
 
@@ -135,40 +118,6 @@ Use predefined components instead of hand-rolling layout in `slides/content.typ`
     [対象帳票を3つ選ぶ],
     [入力項目を固定する],
     [2週間だけ試す],
-  ),
-)
-```
-
-Dense handout example:
-
-```typst
-#dense-layout-slide(
-  title: [月次レポート],
-  lead: [営業利益と解約率を同じ紙面で確認します。],
-  columns: (1fr, 1fr, 1fr),
-  blocks: (
-    dense-kpi-card(label: [売上高], value: [6,842百万円], delta: [前年比 +12.4%], icon-name: "trending-up"),
-    dense-kpi-card(label: [営業利益], value: [1,532百万円], delta: [前年比 +18.7%], icon-name: "target", kind: "example"),
-    dense-section-card(title: [主要ポイント], number: [1], icon-name: "check-circle", body: [
-      - 既存顧客の単価が上昇
-      - 解約率は前月比で悪化
-      - 追加施策はCS主導
-    ]),
-  ),
-  note: [速報値のため、月末締めで変わる可能性があります。],
-)
-```
-
-Dense table example:
-
-```typst
-#dense-table-slide(
-  title: [比較表],
-  columns: (1fr, 1fr, 1fr),
-  cells: (
-    table.header[項目][A案][B案],
-    [費用], [100万円], [80万円],
-    [期間], [2か月], [1か月],
   ),
 )
 ```
