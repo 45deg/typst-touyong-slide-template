@@ -64,7 +64,6 @@ assets/
   images/         画像アセット
   charts/         グラフアセット
 
-briefs/           新しいデッキの元になるブリーフ
 dist/             生成物
 vendor/           Typst と Touying のドキュメント用サブモジュール
 ```

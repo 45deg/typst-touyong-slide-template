@@ -56,7 +56,6 @@ Never edit files under `vendor/` for normal work.
 - `slides/theme.typ`: Touying theme and font family.
 - `slides/components.typ`: approved slide components.
 - `slides/content.typ`: normal deck content.
-- `briefs/input.md`: source brief for new decks.
 - `dist/`: generated outputs.
 
 ## Optional Assets
