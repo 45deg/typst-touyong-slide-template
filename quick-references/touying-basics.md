@@ -100,6 +100,13 @@ Then place an icon in Typst with:
 #icon("check-circle", size: 1.2em)
 ```
 
+Dense cards can also receive `icon-name`:
+
+```typst
+#dense-section-card(title: [現状分析], icon-name: "search", body: [課題を分類します。])
+#dense-kpi-card(label: [売上高], value: [6,842百万円], icon-name: "trending-up")
+```
+
 Keep icon choices specific to the deck. Do not vendor a full icon library unless explicitly requested.
 
 ## Component Examples
@@ -140,9 +147,9 @@ Dense handout example:
   lead: [営業利益と解約率を同じ紙面で確認します。],
   columns: (1fr, 1fr, 1fr),
   blocks: (
-    dense-kpi-card(label: [売上高], value: [6,842百万円], delta: [前年比 +12.4%]),
-    dense-kpi-card(label: [営業利益], value: [1,532百万円], delta: [前年比 +18.7%], kind: "example"),
-    dense-section-card(title: [主要ポイント], number: [1], body: [
+    dense-kpi-card(label: [売上高], value: [6,842百万円], delta: [前年比 +12.4%], icon-name: "trending-up"),
+    dense-kpi-card(label: [営業利益], value: [1,532百万円], delta: [前年比 +18.7%], icon-name: "target", kind: "example"),
+    dense-section-card(title: [主要ポイント], number: [1], icon-name: "check-circle", body: [
       - 既存顧客の単価が上昇
       - 解約率は前月比で悪化
       - 追加施策はCS主導

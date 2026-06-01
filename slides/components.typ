@@ -9,8 +9,21 @@
   v(0.55em)
 }
 
+#let dense-slide-title(title) = {
+  text(size: 18pt, weight: "bold", fill: brand-ink)[#title]
+  v(0.18em)
+  rect(width: 2.5em, height: 1.7pt, fill: brand-accent, stroke: none)
+  v(0.35em)
+}
+
+#let dense-body-size = 8.4pt
+#let dense-caption-size = 7.8pt
+#let dense-label-size = 8.2pt
+#let dense-table-size = 8.2pt
+#let dense-kpi-value-size = 15pt
+
 #let icon(name, size: 1.1em) = image(
-  "assets/icons/" + name + ".svg",
+  "../assets/icons/" + name + ".svg",
   width: size,
   height: size,
 )
@@ -280,13 +293,13 @@
 ]
 
 #let dense-section-label(number: none, title: none, fill: brand-primary) = {
-  block(fill: fill, inset: (x: 0.5em, y: 0.25em), radius: 3pt)[
+  block(fill: fill, inset: (x: 0.4em, y: 0.18em), radius: 3pt)[
     #if number != none [
-      #text(size: 10pt, weight: "bold", fill: white)[#number]
+      #text(size: 8.8pt, weight: "bold", fill: white)[#number]
       #h(0.35em)
     ]
     #if title != none [
-      #text(size: 11pt, weight: "bold", fill: white)[#title]
+      #text(size: 9.4pt, weight: "bold", fill: white)[#title]
     ]
   ]
 }
@@ -296,11 +309,11 @@
     block(
       fill: rgb("#f8fafc"),
       stroke: 0.5pt + rgb("#ccd6e2"),
-      inset: (x: 0.6em, y: 0.35em),
+      inset: (x: 0.55em, y: 0.25em),
       radius: 4pt,
       width: 100%,
     )[
-      #text(size: 9pt, fill: brand-muted)[#body]
+      #text(size: dense-caption-size, fill: brand-muted)[#body]
     ]
   }
 }
@@ -309,6 +322,7 @@
   title: none,
   body: none,
   number: none,
+  icon-name: none,
   kind: "normal",
 ) = {
   let accent = if kind == "alert" {
@@ -329,15 +343,23 @@
   block(
     fill: fill,
     stroke: 0.6pt + rgb("#ccd6e2"),
-    inset: (x: 0.65em, y: 0.55em),
+    inset: (x: 0.5em, y: 0.4em),
     radius: 5pt,
     width: 100%,
   )[
     #if title != none [
-      #dense-section-label(number: number, title: title, fill: accent)
-      #v(0.35em)
+      #if icon-name != none [
+        #grid(columns: (auto, 1fr), gutter: 0.35em)[
+          #icon(icon-name, size: 1em)
+        ][
+          #dense-section-label(number: number, title: title, fill: accent)
+        ]
+      ] else [
+        #dense-section-label(number: number, title: title, fill: accent)
+      ]
+      #v(0.25em)
     ]
-    #set text(size: 10.5pt)
+    #set text(size: dense-body-size)
     #if body != none [
       #body
     ]
@@ -349,6 +371,7 @@
   value: none,
   delta: none,
   note: none,
+  icon-name: none,
   kind: "normal",
 ) = {
   let accent = if kind == "alert" {
@@ -362,24 +385,32 @@
   block(
     fill: white,
     stroke: 0.7pt + accent,
-    inset: (x: 0.65em, y: 0.5em),
+    inset: (x: 0.5em, y: 0.35em),
     radius: 5pt,
     width: 100%,
   )[
     #if label != none [
-      #text(size: 9.5pt, weight: "bold", fill: brand-muted)[#label]
-      #v(0.2em)
+      #if icon-name != none [
+        #grid(columns: (auto, 1fr), gutter: 0.35em)[
+          #icon(icon-name, size: 0.95em)
+        ][
+          #text(size: dense-label-size, weight: "bold", fill: brand-muted)[#label]
+        ]
+      ] else [
+        #text(size: dense-label-size, weight: "bold", fill: brand-muted)[#label]
+      ]
+      #v(0.15em)
     ]
     #if value != none [
-      #text(size: 19pt, weight: "bold", fill: accent)[#value]
+      #text(size: dense-kpi-value-size, weight: "bold", fill: accent)[#value]
     ]
     #if delta != none [
-      #v(0.15em)
-      #text(size: 10pt, weight: "bold", fill: brand-ink)[#delta]
+      #v(0.1em)
+      #text(size: dense-label-size, weight: "bold", fill: brand-ink)[#delta]
     ]
     #if note != none [
-      #v(0.15em)
-      #text(size: 8.5pt, fill: brand-muted)[#note]
+      #v(0.1em)
+      #text(size: dense-caption-size, fill: brand-muted)[#note]
     ]
   ]
 }
@@ -392,7 +423,7 @@
     radius: 4pt,
     width: 100%,
   )[
-    #set text(size: 9.5pt)
+    #set text(size: dense-table-size)
     #if cells.len() > 0 [
       #table(
         columns: columns,
@@ -412,17 +443,17 @@
   columns: (1fr, 1fr),
   blocks: (),
   note: none,
-) = slide[
-  #slide-title(title)
+) = slide(config: config-page(margin: (x: 2.1em, y: 1.15em)))[
+  #dense-slide-title(title)
   #if lead != none [
-    #text(size: 11.5pt, fill: brand-muted)[#lead]
-    #v(0.35em)
+    #text(size: dense-body-size, fill: brand-muted)[#lead]
+    #v(0.25em)
   ]
   #if blocks.len() > 0 [
-    #grid(columns: columns, gutter: 0.55em, row-gutter: 0.55em, ..blocks)
+    #grid(columns: columns, gutter: 0.45em, row-gutter: 0.45em, ..blocks)
   ]
   #if note != none [
-    #v(0.45em)
+    #v(0.3em)
     #dense-note(body: note)
   ]
 ]
@@ -434,15 +465,15 @@
   cells: (),
   body: none,
   note: none,
-) = slide[
-  #slide-title(title)
+) = slide(config: config-page(margin: (x: 2.1em, y: 1.15em)))[
+  #dense-slide-title(title)
   #if lead != none [
-    #text(size: 11.5pt, fill: brand-muted)[#lead]
-    #v(0.35em)
+    #text(size: dense-body-size, fill: brand-muted)[#lead]
+    #v(0.25em)
   ]
   #dense-compact-table(columns: columns, cells: cells, body: body)
   #if note != none [
-    #v(0.45em)
+    #v(0.3em)
     #dense-note(body: note)
   ]
 ]
